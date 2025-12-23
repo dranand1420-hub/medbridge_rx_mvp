@@ -11,6 +11,10 @@ import authRoutes from "./routes/auth.js";
 import patientsRoutes from "./routes/patients.js";
 import prescriptionsRoutes from "./routes/prescriptions.js";
 import analysisRoutes from "./routes/analysis.js";
+import encountersRoutes from "./routes/encounters.js";
+import notesRoutes from "./routes/notes.js";
+import dischargeRoutes from "./routes/discharge.js";
+import populationRoutes from "./routes/population.js";
 
 const app = express();
 
@@ -49,6 +53,10 @@ app.use("/auth", authRoutes);
 app.use("/patients", patientsRoutes);
 app.use("/prescriptions", prescriptionsRoutes);
 app.use("/analysis", analysisRoutes);
+app.use("/encounters", encountersRoutes);
+app.use("/notes", notesRoutes);
+app.use("/discharge-summary", dischargeRoutes);
+app.use("/population", populationRoutes);
 
 // Error handler (keeps frontend from hanging)
 app.use((err, req, res, next) => {

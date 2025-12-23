@@ -56,3 +56,33 @@ export async function ensureSchema() {
   await query(`CREATE INDEX IF NOT EXISTS idx_rx_user ON prescriptions(user_id);`);
   await query(`CREATE INDEX IF NOT EXISTS idx_rx_patient ON prescriptions(patient_id);`);
 }
+  await query(`
+    CREATE TABLE IF NOT EXISTS encounters (
+      id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+      user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      patient_id UUID NOT NULL REFERENCES patients(id) ON DELETE CASCADE,
+      encounter_type TEXT NOT NULL DEFAULT 'inpatient',
+      admission_date DATE,
+      discharge_date DATE,
+      diagnosis_text TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
+
+  await query(`
+    CREATE TABLE IF NOT EXISTS notes (
+      id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+      user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      patient_id UUID NOT NULL REFERENCES patients(id) ON DELETE CASCADE,
+      encounter_id UUID REFERENCES encounters(id) ON DELETE SET NULL,
+      note_type TEXT NOT NULL DEFAULT 'progress',
+      body TEXT NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
+
+  await query(`CREATE INDEX IF NOT EXISTS idx_enc_user ON encounters(user_id);`);
+  await query(`CREATE INDEX IF NOT EXISTS idx_enc_patient ON encounters(patient_id);`);
+  await query(`CREATE INDEX IF NOT EXISTS idx_notes_user ON notes(user_id);`);
+  await query(`CREATE INDEX IF NOT EXISTS idx_notes_patient ON notes(patient_id);`);
+  await query(`CREATE INDEX IF NOT EXISTS idx_notes_encounter ON notes(encounter_id);`);
