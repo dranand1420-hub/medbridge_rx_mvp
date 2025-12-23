@@ -1,0 +1,92 @@
+[
+  {
+    "a": "warfarin",
+    "b": "trimethoprim",
+    "severity": "high",
+    "note": "Bleeding risk may increase. Consider monitoring INR and adjusting dose."
+  },
+  {
+    "a": "warfarin",
+    "b": "amiodarone",
+    "severity": "high",
+    "note": "Increased anticoagulant effect. Monitor INR and adjust warfarin."
+  },
+  {
+    "a": "simvastatin",
+    "b": "clarithromycin",
+    "severity": "high",
+    "note": "Increased statin exposure \u2192 myopathy/rhabdomyolysis risk. Avoid or hold statin."
+  },
+  {
+    "a": "sildenafil",
+    "b": "nitroglycerin",
+    "severity": "high",
+    "note": "Severe hypotension risk. Contraindicated combination."
+  },
+  {
+    "a": "spironolactone",
+    "b": "potassium chloride",
+    "severity": "high",
+    "note": "Hyperkalemia risk. Avoid or monitor potassium closely."
+  },
+  {
+    "a": "lisinopril",
+    "b": "potassium chloride",
+    "severity": "high",
+    "note": "Hyperkalemia risk. Monitor potassium."
+  },
+  {
+    "a": "methotrexate",
+    "b": "trimethoprim",
+    "severity": "high",
+    "note": "Severe myelosuppression risk. Avoid combination."
+  },
+  {
+    "a": "linezolid",
+    "b": "sertraline",
+    "severity": "high",
+    "note": "Serotonin syndrome risk. Avoid or monitor closely."
+  },
+  {
+    "a": "digoxin",
+    "b": "amiodarone",
+    "severity": "high",
+    "note": "Digoxin levels increase. Reduce digoxin dose and monitor levels."
+  },
+  {
+    "a": "theophylline",
+    "b": "ciprofloxacin",
+    "severity": "high",
+    "note": "Theophylline toxicity risk. Monitor levels or avoid."
+  },
+  {
+    "a": "carbamazepine",
+    "b": "erythromycin",
+    "severity": "high",
+    "note": "Carbamazepine levels increase. Avoid or monitor."
+  },
+  {
+    "a": "clopidogrel",
+    "b": "omeprazole",
+    "severity": "moderate",
+    "note": "Reduced antiplatelet effect. Consider alternative PPI."
+  },
+  {
+    "a": "lithium",
+    "b": "ibuprofen",
+    "severity": "high",
+    "note": "Lithium levels may rise. Avoid chronic NSAIDs or monitor levels."
+  },
+  {
+    "a": "metformin",
+    "b": "contrast media",
+    "severity": "moderate",
+    "note": "Hold metformin around iodinated contrast in at-risk patients per guidance."
+  },
+  {
+    "a": "fluoxetine",
+    "b": "tramadol",
+    "severity": "moderate",
+    "note": "Serotonin syndrome/seizure risk. Avoid or monitor."
+  }
+]
